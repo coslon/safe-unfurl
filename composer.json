@@ -1,0 +1,46 @@
+{
+    "name": "coslon/safe-unfurl",
+    "description": "Link previews fetched server-side with SSRF protection: a framework-independent library and a Symfony bundle.",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "authors": [{ "name": "Thomas Christmann" }],
+    "require": {
+        "php": ">=8.3",
+        "ext-curl": "*",
+        "ext-dom": "*",
+        "ext-mbstring": "*",
+        "psr/cache": "^3.0"
+    },
+    "suggest": {
+        "ext-gd": "Needed by the default image resizer (GdImageResizer); not needed with your own ImageResizer.",
+        "ext-intl": "Needed to resolve domain names with umlauts (idn_to_ascii).",
+        "symfony/framework-bundle": "To use the package as a Symfony bundle (services, controller, routes).",
+        "symfony/rate-limiter": "Needed by the bundle: the controller limits requests per user.",
+        "symfony/security-bundle": "Needed by the bundle: the controller only answers signed-in users."
+    },
+    "conflict": {
+        "symfony/framework-bundle": "<7.3",
+        "symfony/rate-limiter": "<7.3",
+        "symfony/security-bundle": "<7.3"
+    },
+    "require-dev": {
+        "ext-gd": "*",
+        "phpunit/phpunit": "^11.0 || ^12.0",
+        "symfony/browser-kit": "^7.3 || ^8.0",
+        "symfony/cache": "^7.3 || ^8.0",
+        "symfony/filesystem": "^7.3 || ^8.0",
+        "symfony/framework-bundle": "^7.3 || ^8.0",
+        "symfony/rate-limiter": "^7.3 || ^8.0",
+        "symfony/security-bundle": "^7.3 || ^8.0"
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test-js": "node --test tests/js/*.test.js"
+    },
+    "autoload": {
+        "psr-4": { "Coslon\\SafeUnfurl\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Coslon\\SafeUnfurl\\Tests\\": "tests/" }
+    }
+}

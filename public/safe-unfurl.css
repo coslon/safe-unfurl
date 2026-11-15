@@ -1,0 +1,22 @@
+/*
+ * Default styles for the links and the preview card built by safe-unfurl.js.
+ * To match your site, set the custom properties (--unfurl-line, --unfurl-accent, --unfurl-text-muted, --unfurl-text-soft) on any
+ * ancestor or on the elements themselves; the values here are only fallbacks, so the order of the stylesheets does not matter.
+ * The image has a fixed height, so a late-loading image never shifts the page.
+ */
+.unfurl-link { color: var(--unfurl-accent, #2bb5c9); text-decoration: underline; text-underline-offset: 2px; }
+.unfurl {
+    display: block;
+    margin-top: 6px;
+    border: 1px solid var(--unfurl-line, #3a3f4b);
+    background: rgba(0, 0, 0, 0.22);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+}
+.unfurl:hover, .unfurl:focus-visible { border-color: var(--unfurl-accent, #2bb5c9); }
+.unfurl__image { display: block; width: 100%; height: 140px; object-fit: cover; background: rgba(0, 0, 0, 0.25); }
+.unfurl__body { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; }
+.unfurl__site { font-size: 12px; letter-spacing: 0.04em; color: var(--unfurl-text-muted, #8b93a1); overflow-wrap: anywhere; }
+.unfurl__title { font-size: 15px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.unfurl__text { font-size: 14px; line-height: 1.35; color: var(--unfurl-text-soft, #b4bac6); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
