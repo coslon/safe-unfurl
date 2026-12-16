@@ -16,10 +16,16 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBag;
 /** What the bundle registers: its services, the configurable cache pool and a default rate limit the application can replace. */
 final class SafeUnfurlBundleTest extends TestCase
 {
+    /** A container with the parameters a kernel always sets (Symfony 7 reads kernel.environment when it prepares the extensions). */
+    private function newBuilder(): ContainerBuilder
+    {
+        return new ContainerBuilder(new ParameterBag(['kernel.environment' => 'test', 'kernel.build_dir' => sys_get_temp_dir(), 'kernel.debug' => false]));
+    }
+
     /** @param array<string, mixed> $config */
     private function load(array $config = []): ContainerBuilder
     {
-        $builder = new ContainerBuilder(new ParameterBag(['kernel.environment' => 'test', 'kernel.build_dir' => sys_get_temp_dir(), 'kernel.debug' => false]));
+        $builder = $this->newBuilder();
         (new SafeUnfurlBundle())->getContainerExtension()->load([$config], $builder);
 
         return $builder;
@@ -49,7 +55,7 @@ final class SafeUnfurlBundleTest extends TestCase
 
     public function testBringsADefaultRateLimitTheApplicationCanOverride(): void
     {
-        $builder = new ContainerBuilder();
+        $builder = $this->newBuilder();
         // What the application configured itself comes later in the list and wins when the configurations are merged.
         $builder->prependExtensionConfig('framework', ['rate_limiter' => ['safe_unfurl' => ['limit' => 5]]]);
 
