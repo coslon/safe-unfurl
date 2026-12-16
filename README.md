@@ -1,5 +1,7 @@
 # safe-unfurl
 
+[![Tests](https://github.com/coslon/safe-unfurl/actions/workflows/tests.yml/badge.svg)](https://github.com/coslon/safe-unfurl/actions/workflows/tests.yml)
+
 Link previews (title, description, site name, thumbnail) for PHP (Symfony), fetched on the server with protection against server-side request forgery (SSRF).
 
 The reader never contacts the linked site, so its operator never sees the reader's IP address. Your server fetches the page, reads the Open Graph tags (with fallbacks), shrinks the image and serves it from your own domain.
